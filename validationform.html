@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Student Registration Form</title>
+
+</head>
+<body>
+
+<h1>Student Registration Form</h1>
+
+<form id="registrationForm">
+<p>
+ <label for="fullName">Full Name:</label>
+ <input type="text" id="fullName" name="fullName" placeholder="Enter student's full name">
+</p>
+
+<p>
+ <label>Gender:</label>
+ <input type="radio" name="gender" value="Male"> Male
+ <input type="radio" name="gender" value="Female"> Female
+</p>
+
+<p>
+ <label>School Level:</label>
+ <input type="radio" name="schoolLevel" value="Kindergarten"> Kindergarten
+ <input type="radio" name="schoolLevel" value="Elementary"> Elementary
+ <input type="radio" name="schoolLevel" value="Junior High"> Junior High
+ <input type="radio" name="schoolLevel" value="Senior High"> Senior High
+</p>
+
+<p>
+ <label for="schoolName">School Name:</label>
+ <input type="text" id="schoolName" name="schoolName" placeholder="Enter current school name">
+</p>
+
+<p>
+ <label for="address">Full Address:</label>
+ <textarea id="address" name="address" placeholder="Enter complete home address"></textarea>
+</p>
+
+<p>
+ <label for="parentName">Parent's Name:</label>
+ <input type="text" id="parentName" name="parentName" placeholder="Enter parent's full name">
+</p>
+
+<p>
+ <label for="phoneNumber">Phone Number:</label>
+ <input type="number" id="phoneNumber" name="phoneNumber"
+placeholder="e.g. 081234567890">
+</p>
+
+<p>
+ <label for="schedule">Tutoring Schedule:</label>
+ <input type="time" id="schedule" name="schedule">
+ </p>
+
+<p>
+ <label>Select Tutoring Program:</label>
+ <input type="checkbox" class="program" value="Mathematics"> Mathematics
+ <input type="checkbox" class="program" value="English"> English
+ <input type="checkbox" class="program" value="Science"> Science
+ <input type="checkbox" class="program" value="Arts & Crafts"> Arts & Crafts
+</p>
+
+<p>
+ <button type="submit">Submit</button>
+ <button type="reset">Cancel</button>
+</p>
+
+</form>
+<p id="feedback"></p>
+<script>
+const form = document.getElementById('registrationForm');
+const feedback = document.getElementById('feedback');
+form.addEventListener('submit', function (event) {
+event.preventDefault();
+validateForm();
+});
+function showError(message) {
+feedback.innerText = message;
+feedback.style.color = 'red';
+}
+function showSuccess(message) {
+feedback.innerText = message;
+feedback.style.color = 'green';
+}
+function validateForm() {
+const fullName = document.getElementById('fullName').value.trim();
+const schoolName = document.getElementById('schoolName').value.trim();
+const address = document.getElementById('address').value.trim();
+const parentName = document.getElementById('parentName').value.trim();
+const phoneNumber = document.getElementById('phoneNumber').value.trim();
+const schedule = document.getElementById('schedule').value;
+const gender = document.querySelector('input[name="gender"]:checked');
+const schoolLevel =
+document.querySelector('input[name="schoolLevel"]:checked');
+const programs = document.querySelectorAll('.program:checked');
+if (fullName === '') {
+showError('Full name is required.');
+return;
+}
+if (!gender) {
+showError('Please select a gender.');
+return;
+
+}
+if (!schoolLevel) {
+showError('Please select a school level.');
+return;
+}
+if (schoolName === '') {
+showError('School name is required.');
+return;
+}
+if (address.length < 10) {
+showError('Address must be at least 10 characters.');
+return;
+}
+if (parentName === '') {
+showError("Parent's name is required.");
+return;
+}
+if (phoneNumber === '') {
+showError('Phone number is required.');
+return;
+}
+if (schedule === '') {
+showError('Please select a tutoring schedule.');
+return;
+}
+if (programs.length === 0) {
+showError('Please select at least one tutoring program.');
+return;
+}
+showSuccess('Registration completed successfully!');
+}
+</script>
+
+</body>
+</html>
